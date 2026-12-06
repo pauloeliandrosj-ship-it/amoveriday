@@ -1,0 +1,42 @@
+# Draft DigitalOcean App Platform spec for a static-only Amoveri Day site.
+# Do not apply this file until Paulo approves creating the app.
+# DNS stays at GoDaddy, so domains have no `zone` (unlike brazilapidesk.com,
+# whose zone is hosted at DigitalOcean). The default `*.ondigitalocean.app`
+# hostname and exact DNS values are assigned only after the app exists.
+#
+# Expected cost: $0/month if this is among the first three static-only apps
+# on the team (see https://docs.digitalocean.com/products/app-platform/details/pricing/).
+name: amoveriday
+region: fra
+features:
+  - buildpack-stack=ubuntu-22
+domains:
+  - domain: amoveriday.com
+    type: PRIMARY
+  - domain: www.amoveriday.com
+ingress:
+  rules:
+    - match:
+        authority:
+          exact: www.amoveriday.com
+        path:
+          prefix: /
+      redirect:
+        authority: amoveriday.com
+        scheme: https
+        uri: /
+        redirect_code: 301
+    - component:
+        name: www
+      match:
+        path:
+          prefix: /
+static_sites:
+  - name: www
+    github:
+      repo: pauloeliandrosj-ship-it/amoveriday
+      branch: main
+      deploy_on_push: true
+    environment_slug: html
+    source_dir: /
+    index_document: index.html

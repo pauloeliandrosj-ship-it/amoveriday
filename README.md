@@ -1,1 +1,47 @@
-# amoveriday
+# Amoveri Day 2027 — website prototype (v4)
+
+Static, English-language prototype of the Amoveri Day site, an event by Amoveri Farma. It is for review only and has **not** been published, even though the intended domain is [amoveriday.com](https://amoveriday.com/). The page still carries `noindex` until it goes live.
+
+Open `index.html` with a local web server (needed for the registration script, which is an ES module):
+
+```bash
+python3 -m http.server 4173
+```
+
+Then visit `http://localhost:4173/`.
+
+## Event (confirmed in the source documents)
+
+- **Amoveri Day 2027** — 19 January 2027, New Delhi, India  
+  Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities  
+  Theme: Brazil — market access, regulatory affairs and strategic opportunities.
+- **Amoveri Bharat 2027** (related official programme, the evening before) — 18 January 2027, New Delhi: official appointment and inaugural ceremony of the CEO of Amoveri Group Asia. Closing remarks: Namit Joshi, CEO of Amoveri Group Asia.
+- **Registration:** free of charge, with no limit on the number of places.
+- Contact: Mr Lemos Carvalho, WhatsApp +55 16 99449 3113, lemos@amoveriday.com.
+
+## Still to be announced
+
+These items are shown publicly as “to be announced”, not as filler chips:
+
+- Venue name and street address in New Delhi
+- Chief Guest (name and title)
+- Representative of a Brazilian public laboratory (name and title)
+- Representative of the Brazilian Ministry of Health (name and title)
+- Individual names of the Amoveri Asia team presented on 18 January
+
+The registration Privacy Notice is on `privacy.html` (linked from the form consent text and the footer). `noindex` remains in place until launch.
+
+Speaker photographs and partner/supporter logos are not used: speaker cards are text-only, and there is no partners section.
+
+Publish preparation (not applied): `.do/app.yaml` is a draft App Platform spec for a static site in Frankfurt; `apps-script/` holds the Google Apps Script that will later write submissions to the registrations spreadsheet. `APPS_SCRIPT_URL` in `js/register.js` stays empty until that script is deployed.
+
+## Brand
+
+- Event name: **Amoveri Day**
+- Organiser: **Amoveri Farma**
+- Primary colour: `#585194`
+- Logo files are in `assets/logos/`. Use `amoveri-day-logo-dark.svg` on dark backgrounds and `amoveri-day-logo-light.svg` on light backgrounds. Compact lockups are used in the header and footer.
+
+## Registration form
+
+The form validates on the page and, in this prototype, shows a local success message. It does not send data anywhere. To connect it later to a Google Sheet, set `APPS_SCRIPT_URL` in `js/register.js` to the Apps Script `/exec` URL.
