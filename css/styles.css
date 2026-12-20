@@ -16,6 +16,8 @@
   --line: #d8d5e8;
   --accent: #c4a45a;
   --accent-hover: #b08d3e;
+  --accent-bright: #d4b56a;
+  --accent-border: #8a6d2e;
   --accent-soft: #f4ead3;
   --danger: #9b2c2c;
   --success: #1f6b4a;
@@ -126,7 +128,7 @@ a:hover { color: var(--purple-dark); }
   gap: 0.15rem;
 }
 
-.nav a {
+.nav a:not(.header-cta) {
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
@@ -135,8 +137,8 @@ a:hover { color: var(--purple-dark); }
   border-radius: 0.4rem;
   white-space: nowrap;
 }
-.nav a:hover,
-.nav a[aria-current="page"] {
+.nav a:not(.header-cta):hover,
+.nav a:not(.header-cta)[aria-current="page"] {
   color: var(--purple);
   background: var(--purple-soft);
 }
@@ -208,17 +210,54 @@ a:hover { color: var(--purple-dark); }
   color: var(--white);
   border-color: var(--purple-dark);
 }
-.header-cta {
-  background: var(--purple);
-  color: var(--white);
-  border-color: var(--purple);
-  padding: 0.5rem 1.1rem;
+/* Header Register CTA: gold fill + deep-purple label so it reads as the
+   primary action against both the light header and the purple hero.
+   Specificity beats leftover nav-link rules; the darker gold border keeps
+   the control edge at 3:1+ against the mist header. */
+.header-cta,
+.nav a.header-cta {
+  background: var(--accent);
+  color: var(--purple-deeper);
+  border-color: var(--accent-border);
+  padding: 0.55rem 1.2rem;
   font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(42, 39, 72, 0.08), 0 6px 16px rgba(196, 164, 90, 0.38);
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.header-cta:hover {
-  background: var(--purple-dark);
-  color: var(--white);
-  border-color: var(--purple-dark);
+.nav a.header-cta[aria-current="page"] {
+  background: var(--accent);
+  color: var(--purple-deeper);
+  border-color: var(--accent-border);
+}
+.header-cta:hover,
+.nav a.header-cta:hover,
+.nav a.header-cta[aria-current="page"]:hover {
+  background: var(--accent-bright);
+  color: var(--purple-deeper);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 rgba(42, 39, 72, 0.06), 0 10px 22px rgba(196, 164, 90, 0.46);
+}
+.header-cta:active,
+.nav a.header-cta:active {
+  background: var(--accent-hover);
+  color: var(--purple-deeper);
+  border-color: var(--accent-border);
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(42, 39, 72, 0.16);
+}
+.header-cta:focus-visible,
+.nav a.header-cta:focus-visible {
+  outline: none;
+  color: var(--purple-deeper);
+  background: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--purple-deeper);
 }
 
 /* ---------- Eyebrows / titles ---------- */
@@ -911,8 +950,13 @@ a:hover { color: var(--purple-dark); }
     box-shadow: var(--shadow);
   }
   .nav.is-open { display: flex; }
-  .nav a { padding: 0.7rem 0.6rem; }
+  .nav a:not(.header-cta) { padding: 0.7rem 0.6rem; }
   .nav-cta { margin: 0.5rem 0 0.25rem; text-align: center; }
+  .nav a.header-cta {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+  }
   .hero-logo { height: 2.6rem; }
   .about-grid,
   .register-layout,
