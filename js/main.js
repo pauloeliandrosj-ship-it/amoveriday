@@ -48,6 +48,63 @@ function bindCurrentNav() {
   sections.forEach((section) => observer.observe(section));
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function bindReveal() {
+  const nodes = document.querySelectorAll(
+    "main .section, main .stats, .icon-card, .speaker-card, .attend-card, .contact-card, .agenda-card, .form-card, .obj-main, .fact",
+  );
+  if (!nodes.length) return;
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    nodes.forEach((node) => node.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
+  nodes.forEach((node) => {
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      node.classList.add("reveal", "is-visible");
+      return;
+    }
+    node.classList.add("reveal");
+    observer.observe(node);
+  });
+}
+
+function bindParallax() {
+  if (prefersReducedMotion()) return;
+  const layers = Array.from(document.querySelectorAll("[data-parallax]"));
+  if (!layers.length) return;
+  let ticking = false;
+  const update = () => {
+    layers.forEach((layer) => {
+      const rect = layer.getBoundingClientRect();
+      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.06;
+      layer.style.backgroundPosition = `center calc(50% + ${offset.toFixed(1)}px)`;
+    });
+    ticking = false;
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+}
+
 function bindCountdown() {
   const root = document.querySelector(".countdown[data-target]");
   if (!root) return;
@@ -77,11 +134,12 @@ function bindCountdown() {
   };
 
   tick();
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.setInterval(tick, reduce ? 1000 : 1000);
+  window.setInterval(tick, 1000);
 }
 
 bindMenu();
 bindCurrentNav();
 bindCountdown();
+bindReveal();
+bindParallax();
 bindRegistrationForm(document.getElementById("register-form"));

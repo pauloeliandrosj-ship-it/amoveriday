@@ -41,7 +41,7 @@ function doPost(e) {
     const organisation = clean_(data.organisation, 160);
     const title = clean_(data.title, 120);
     const country = clean_(data.country, 80);
-    const category = clean_(data.category, 80);
+    const category = clean_(data.category, 500);
     const description = clean_(data.description, 2000);
     const consent = data.consent === true || data.consent === "true" || data.consent === "Yes";
 
