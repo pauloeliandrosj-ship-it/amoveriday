@@ -3,24 +3,24 @@
    Primary: Amoveri purple #585194 (sampled from the Amoveri Farma logo). */
 
 :root {
-  --purple: #585194;
-  --purple-dark: #3f3b6c;
-  --purple-deeper: #2a2748;
-  --purple-mid: #6f6aa8;
-  --purple-soft: #eeedf6;
-  --purple-mist: #f7f6fb;
-  --purple-wash: #e4e2f2;
+  --purple: #5b2d91;
+  --purple-dark: #3b1f6e;
+  --purple-deeper: #2d1b4e;
+  --purple-mid: #6d5f82;
+  --purple-soft: #f4f1f8;
+  --purple-mist: #f4f1f8;
+  --purple-wash: #e7e2ef;
   --white: #ffffff;
-  --ink: #2a2748;
-  --muted: #5c5878;
-  --line: #d8d5e8;
-  --accent: #c4a45a;
-  --accent-hover: #b08d3e;
-  --accent-bright: #d4b56a;
-  --accent-border: #8a6d2e;
-  --accent-soft: #f4ead3;
-  --danger: #9b2c2c;
-  --success: #1f6b4a;
+  --ink: #2d1b4e;
+  --muted: #5c5668;
+  --line: #ddd8e6;
+  --accent: #5b2d91;
+  --accent-hover: #3b1f6e;
+  --accent-bright: #ffffff;
+  --accent-border: #3b1f6e;
+  --accent-soft: #f4f1f8;
+  --danger: #3f3a4a;
+  --success: #3b1f6e;
   --header-h: 4.5rem;
   --radius: 0.875rem;
   --radius-sm: 0.5rem;
@@ -31,7 +31,7 @@
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --section-y: clamp(3.5rem, 7vw, 6rem);
   --focus: 0 0 0 3px var(--white), 0 0 0 6px var(--purple);
-  --focus-on-purple: 0 0 0 3px var(--purple), 0 0 0 6px var(--accent);
+  --focus-on-purple: 0 0 0 3px var(--purple-deeper), 0 0 0 6px var(--white);
 }
 
 *,
@@ -182,13 +182,13 @@ a:hover { color: var(--purple-dark); }
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(42, 39, 72, 0.18); }
 .btn-primary {
-  background: var(--accent);
+  background: var(--white);
   color: var(--purple-deeper);
-  border-color: var(--accent);
+  border-color: var(--white);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--purple-soft);
+  border-color: var(--purple-soft);
   color: var(--purple-deeper);
 }
 .btn-ghost {
@@ -211,15 +211,13 @@ a:hover { color: var(--purple-dark); }
   color: var(--white);
   border-color: var(--purple-dark);
 }
-/* Header Register CTA: gold fill + deep-purple label so it reads as the
-   primary action against both the light header and the purple hero.
-   Specificity beats leftover nav-link rules; the darker gold border keeps
-   the control edge at 3:1+ against the mist header. */
+/* Header Register CTA: solid purple with white text so it stays prominent
+   against the light header. */
 .header-cta,
 .nav a.header-cta {
-  background: var(--accent);
-  color: var(--purple-deeper);
-  border-color: var(--accent-border);
+  background: var(--purple);
+  color: var(--white);
+  border-color: var(--purple-dark);
   padding: 0.55rem 1.2rem;
   font-size: 0.9rem;
   font-weight: 800;
@@ -227,37 +225,37 @@ a:hover { color: var(--purple-dark); }
   text-decoration: none;
   white-space: nowrap;
   border-radius: 999px;
-  box-shadow: 0 1px 0 rgba(42, 39, 72, 0.08), 0 6px 16px rgba(196, 164, 90, 0.38);
+  box-shadow: 0 1px 0 rgba(45, 27, 78, 0.08), 0 6px 16px rgba(91, 45, 145, 0.28);
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .nav a.header-cta[aria-current="page"] {
-  background: var(--accent);
-  color: var(--purple-deeper);
-  border-color: var(--accent-border);
+  background: var(--purple);
+  color: var(--white);
+  border-color: var(--purple-dark);
 }
 .header-cta:hover,
 .nav a.header-cta:hover,
 .nav a.header-cta[aria-current="page"]:hover {
-  background: var(--accent-bright);
-  color: var(--purple-deeper);
-  border-color: var(--accent-border);
+  background: var(--purple-dark);
+  color: var(--white);
+  border-color: var(--purple-deeper);
   transform: translateY(-1px);
-  box-shadow: 0 2px 0 rgba(42, 39, 72, 0.06), 0 10px 22px rgba(196, 164, 90, 0.46);
+  box-shadow: 0 2px 0 rgba(45, 27, 78, 0.06), 0 10px 22px rgba(91, 45, 145, 0.34);
 }
 .header-cta:active,
 .nav a.header-cta:active {
-  background: var(--accent-hover);
-  color: var(--purple-deeper);
-  border-color: var(--accent-border);
+  background: var(--purple-deeper);
+  color: var(--white);
+  border-color: var(--purple-deeper);
   transform: translateY(0);
-  box-shadow: 0 1px 4px rgba(42, 39, 72, 0.16);
+  box-shadow: 0 1px 4px rgba(45, 27, 78, 0.16);
 }
 .header-cta:focus-visible,
 .nav a.header-cta:focus-visible {
   outline: none;
-  color: var(--purple-deeper);
-  background: var(--accent);
-  border-color: var(--accent-border);
+  color: var(--white);
+  background: var(--purple);
+  border-color: var(--purple-dark);
   box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--purple-deeper);
 }
 
@@ -301,10 +299,10 @@ a:hover { color: var(--purple-dark); }
   overflow: hidden;
   background-color: var(--purple-deeper);
   background-image:
-    linear-gradient(108deg, rgba(42, 39, 72, 0.9) 0%, rgba(63, 59, 108, 0.74) 48%, rgba(42, 39, 72, 0.82) 100%),
-    url("../assets/images/hero-new-delhi.webp");
+    linear-gradient(108deg, rgba(45, 27, 78, 0.9) 0%, rgba(59, 31, 110, 0.74) 48%, rgba(45, 27, 78, 0.82) 100%),
+    url("../assets/images/photos/amoveri-wall-logo.jpg");
   background-size: cover, cover;
-  background-position: center, center;
+  background-position: center, 78% center;
   background-repeat: no-repeat;
   color: var(--white);
   padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
@@ -317,7 +315,7 @@ a:hover { color: var(--purple-dark); }
   z-index: -1;
   background-image:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'><path d='M60 4 L110 33 L110 71 L60 100 L10 71 L10 33 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.25'/></svg>"),
-    radial-gradient(ellipse at 80% 20%, rgba(196, 164, 90, 0.16), transparent 46%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.12), transparent 46%),
     radial-gradient(ellipse at 10% 90%, rgba(42, 39, 72, 0.28), transparent 55%);
   background-size: 120px 104px, auto, auto;
   pointer-events: none;
@@ -333,7 +331,7 @@ a:hover { color: var(--purple-dark); }
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--white);
 }
 .hero h1 {
   margin: 0 0 1rem;
@@ -372,13 +370,13 @@ a:hover { color: var(--purple-dark); }
 .hero-days li {
   margin: 0;
   padding: 0.55rem 0.85rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.08);
   color: var(--white);
   font-weight: 700;
   font-size: 1.02rem;
 }
-.hero-days strong { color: var(--accent); }
+.hero-days strong { color: var(--white); }
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -400,7 +398,7 @@ a:hover { color: var(--purple-dark); }
 }
 .hero-free {
   margin: 0 0 1rem;
-  color: var(--accent);
+  color: var(--white);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -419,7 +417,7 @@ a:hover { color: var(--purple-dark); }
 }
 .countdown-unit {
   background: rgba(42, 39, 72, 0.42);
-  border: 1px solid rgba(196, 164, 90, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 0.75rem;
   min-width: 4.75rem;
   padding: 0.85rem 0.9rem 0.7rem;
@@ -453,9 +451,9 @@ a:hover { color: var(--purple-dark); }
 .topic-marquee {
   overflow: hidden;
   background: var(--purple-deeper);
-  color: var(--accent);
-  border-top: 1px solid rgba(196, 164, 90, 0.35);
-  border-bottom: 1px solid rgba(196, 164, 90, 0.35);
+  color: var(--white);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 .topic-marquee-track {
   display: flex;
@@ -486,27 +484,13 @@ a:hover { color: var(--purple-dark); }
 /* ---------- Generic sections ---------- */
 .section { padding: var(--section-y) 0; }
 .section-alt { background: var(--purple-mist); }
-.section-photo {
-  background-color: #f6f4fb;
-  background-image:
-    linear-gradient(180deg, rgba(247, 246, 251, 0.9), rgba(238, 237, 246, 0.92)),
-    url("../assets/images/about-science.webp");
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat;
-}
-.section-photo .icon-card,
-.section-photo .obj-main {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-}
 .section-purple {
   background: var(--purple);
   color: var(--white);
 }
 .section-purple .section-title,
 .section-purple .eyebrow { color: var(--white); }
-.section-purple .eyebrow { color: var(--accent); }
+.section-purple .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .section-purple .lead { color: rgba(255, 255, 255, 0.82); }
 
 /* ---------- About ---------- */
@@ -596,30 +580,52 @@ a:hover { color: var(--purple-dark); }
 }
 .speaker-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.9rem;
 }
 .speaker-card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+  border-top: 4px solid var(--purple);
   border-radius: var(--radius);
-  padding: 1.15rem 1.25rem;
+  padding: 0;
   text-align: left;
   box-shadow: var(--shadow);
   min-height: 5.1rem;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.speaker-logo {
+  display: grid;
+  place-items: center;
+  min-height: 5.4rem;
+  padding: 0.9rem 1rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.speaker-logo img {
+  max-width: 100%;
+  max-height: 3.4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.speaker-logo svg {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--purple);
 }
 .speaker-card h3 {
   margin: 0;
-  font-size: 1.05rem;
+  padding: 1rem 1.15rem 1.15rem;
+  font-size: 1.02rem;
   font-weight: 800;
   line-height: 1.35;
   color: var(--ink);
 }
-.speaker-card-wide { grid-column: 1 / -1; }
 
 /* ---------- Attend ---------- */
 .attend-grid {
@@ -647,17 +653,11 @@ a:hover { color: var(--purple-dark); }
 
 /* ---------- Stats ---------- */
 .stats {
-  background-color: var(--purple-deeper);
-  background-image:
-    linear-gradient(120deg, rgba(42, 39, 72, 0.9), rgba(88, 81, 148, 0.78)),
-    url("../assets/images/facts-summit.webp");
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat;
+  background: var(--purple-deeper);
   color: var(--white);
   padding: var(--section-y) 0;
 }
-.stats .eyebrow { color: var(--accent); }
+.stats .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .stats .section-title { color: var(--white); }
 .stats .lead { color: rgba(255, 255, 255, 0.82); }
 
@@ -672,7 +672,7 @@ a:hover { color: var(--purple-dark); }
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--accent);
+  color: var(--white);
 }
 .stat .lbl {
   margin-top: 0.45rem;
@@ -756,13 +756,13 @@ a:hover { color: var(--purple-dark); }
   color: var(--white);
   background-color: var(--purple-deeper);
   background-image:
-    linear-gradient(115deg, rgba(42, 39, 72, 0.92) 0%, rgba(63, 59, 108, 0.8) 52%, rgba(42, 39, 72, 0.88) 100%),
-    url("../assets/images/register-summit.webp");
+    linear-gradient(115deg, rgba(45, 27, 78, 0.92) 0%, rgba(59, 31, 110, 0.8) 52%, rgba(45, 27, 78, 0.88) 100%),
+    url("../assets/images/photos/amoveri-meeting-table.jpg");
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat;
 }
-.section-register .eyebrow { color: var(--accent); }
+.section-register .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .section-register .section-title { color: var(--white); }
 .section-register .register-layout > div:first-child > .lead,
 .section-register .register-layout > div:first-child > p { color: rgba(255, 255, 255, 0.9); }
@@ -886,8 +886,8 @@ a:hover { color: var(--purple-dark); }
   height: 3.25rem;
   margin: 0 auto 0.8rem;
   border-radius: 50%;
-  background: #e6f4ec;
-  color: var(--success);
+  background: var(--purple-soft);
+  color: var(--purple-dark);
   display: grid;
   place-items: center;
 }
@@ -895,11 +895,45 @@ a:hover { color: var(--purple-dark); }
 .success h3 { margin: 0 0 0.4rem; color: var(--ink); }
 .success p { margin: 0; color: var(--muted); }
 .noscript {
-  background: var(--accent-soft);
+  background: var(--purple-soft);
   border-radius: 0.5rem;
   padding: 0.7rem 0.9rem;
   font-weight: 600;
 }
+
+/* ---------- Partners ---------- */
+.partners-supported { margin-top: 2.4rem; }
+.logo-grid {
+  display: grid;
+  gap: 1rem;
+}
+.logo-grid-assoc { grid-template-columns: repeat(2, 1fr); }
+.logo-grid-featured { grid-template-columns: repeat(2, 1fr); margin-bottom: 1rem; }
+.logo-grid-support { grid-template-columns: repeat(5, 1fr); }
+.logo-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--purple);
+  border-radius: var(--radius);
+  min-height: 7.5rem;
+  padding: 1.35rem 1.4rem;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+}
+.logo-card-featured {
+  min-height: 10.5rem;
+  padding: 1.8rem 1.8rem;
+}
+.logo-card img {
+  max-width: 100%;
+  max-height: 4.4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.logo-card-featured img { max-height: 6.2rem; }
+.logo-framed { border-radius: 0.7rem; }
 
 /* ---------- Contact ---------- */
 .contact-grid {
@@ -910,7 +944,7 @@ a:hover { color: var(--purple-dark); }
 .contact-card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--purple);
   border-radius: var(--radius);
   padding: 1.3rem 1.25rem 1.35rem;
   box-shadow: var(--shadow);
@@ -1006,7 +1040,8 @@ a:hover { color: var(--purple-dark); }
   .speaker-grid,
   .stats-grid,
   .attend-grid,
-  .contact-grid {
+  .contact-grid,
+  .logo-grid-support {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -1045,7 +1080,10 @@ a:hover { color: var(--purple-dark); }
   .stats-grid,
   .attend-grid,
   .contact-grid,
-  .form-grid {
+  .form-grid,
+  .logo-grid-assoc,
+  .logo-grid-featured,
+  .logo-grid-support {
     grid-template-columns: 1fr;
   }
   .form-card { padding: 1.25rem 1.1rem 1.2rem; }
@@ -1074,7 +1112,7 @@ a:hover { color: var(--purple-dark); }
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  color: var(--accent);
+  color: var(--white);
 }
 .fact .lbl {
   margin-top: 0.45rem;
@@ -1105,8 +1143,8 @@ a:hover { color: var(--purple-dark); }
 .programme-days a:hover,
 .programme-days a:focus-visible {
   color: var(--purple-deeper);
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--purple);
+  background: var(--purple-soft);
 }
 .agenda-block + .agenda-block { margin-top: 2.75rem; }
 .agenda-label {
@@ -1128,6 +1166,10 @@ a:hover { color: var(--purple-dark); }
   font-weight: 600;
 }
 .agenda-block .agenda-meta:last-of-type { margin-bottom: 1.15rem; }
+.agenda-stack {
+  display: grid;
+  gap: 1rem;
+}
 .agenda-card {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -1146,7 +1188,7 @@ a:hover { color: var(--purple-dark); }
   color: var(--white);
   font-variant-numeric: tabular-nums;
   background: linear-gradient(90deg, var(--purple-deeper) 0%, var(--purple) 52%, #4d478c 100%);
-  box-shadow: inset 0 -3px 0 var(--accent);
+  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.55);
 }
 .agenda-body {
   padding: 1.2rem 1.3rem 1.25rem;
@@ -1193,7 +1235,7 @@ a:hover { color: var(--purple-dark); }
   width: 0.72rem;
   height: 0.72rem;
   border-radius: 50%;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--purple);
   background: var(--white);
   box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 4.5px var(--purple);
 }
@@ -1288,8 +1330,8 @@ a:hover { color: var(--purple-dark); }
 .form-card:hover,
 .obj-main:hover {
   transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 36px rgba(42, 39, 72, 0.16), 0 0 0 1px rgba(196, 164, 90, 0.28);
+  border-color: var(--purple);
+  box-shadow: 0 16px 36px rgba(45, 27, 78, 0.16), 0 0 0 1px rgba(91, 45, 145, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {

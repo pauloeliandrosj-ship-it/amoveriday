@@ -1,17 +1,10 @@
-Background photographs used on the Amoveri Day prototype. All files are stored locally.
+Images used on the Amoveri Day prototype. All files are stored locally.
 
-hero-new-delhi.webp
-India Gate, New Delhi. Unsplash photo 1587474260584, Unsplash License.
-https://unsplash.com/photos/1587474260584
+photos/amoveri-wall-logo.jpg
+Amoveri Group wall photograph supplied for the site. Used once, as the hero background.
 
-about-science.webp
-Laboratory sample tubes. Unsplash photo 1532187863486, Unsplash License.
-https://unsplash.com/photos/1532187863486
+photos/amoveri-meeting-table.jpg
+Amoveri meeting photograph supplied for the site. Used once, as the registration background.
 
-register-summit.webp
-Conference audience. Unsplash photo 1540575467063, Unsplash License.
-https://unsplash.com/photos/1540575467063
-
-facts-summit.webp
-Summit stage and audience. Unsplash photo 1505373877841, Unsplash License.
-https://unsplash.com/photos/1505373877841
+logos/
+Partner and institution logos supplied for the In Association with, Supported by, and Speakers sections.
