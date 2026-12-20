@@ -42,16 +42,10 @@ function doPost(e) {
     const title = clean_(data.title, 120);
     const country = clean_(data.country, 80);
     const category = clean_(data.category, 80);
-    const eventDay = clean_(data.eventDay, 80);
     const description = clean_(data.description, 2000);
     const consent = data.consent === true || data.consent === "true" || data.consent === "Yes";
-    const allowedDays = [
-      "18 January 2027 — Amoveri Bharat 2027",
-      "19 January 2027 — Amoveri Day 2027",
-      "Both days (18 & 19 January 2027)",
-    ];
 
-    if (!name || !email || !phone || !organisation || !title || !country || !category || allowedDays.indexOf(eventDay) === -1 || !consent) {
+    if (!name || !email || !phone || !organisation || !title || !country || !category || !consent) {
       return json_({ ok: false, error: "validation" });
     }
 
@@ -71,7 +65,6 @@ function doPost(e) {
       category,
       description,
       consent ? "Yes" : "No",
-      eventDay,
     ]);
 
     return json_({ ok: true });
