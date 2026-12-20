@@ -774,6 +774,7 @@ a:hover { color: var(--purple-dark); }
 }
 .form-card {
   background: var(--white);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 0.2rem);
   padding: 1.75rem 1.6rem 1.5rem;
@@ -804,6 +805,7 @@ a:hover { color: var(--purple-dark); }
 .field label {
   font-weight: 700;
   font-size: 0.88rem;
+  color: var(--ink);
 }
 .req { color: var(--purple); }
 .field input,
@@ -889,7 +891,7 @@ a:hover { color: var(--purple-dark); }
   place-items: center;
 }
 .success-icon svg { width: 1.6rem; height: 1.6rem; }
-.success h3 { margin: 0 0 0.4rem; }
+.success h3 { margin: 0 0 0.4rem; color: var(--ink); }
 .success p { margin: 0; color: var(--muted); }
 .noscript {
   background: var(--accent-soft);
@@ -1267,6 +1269,16 @@ a:hover { color: var(--purple-dark); }
   color: var(--purple-mid);
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .icon-card:hover,
 .speaker-card:hover,
 .attend-card:hover,
@@ -1277,16 +1289,6 @@ a:hover { color: var(--purple-dark); }
   transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: 0 16px 36px rgba(42, 39, 72, 0.16), 0 0 0 1px rgba(196, 164, 90, 0.28);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
