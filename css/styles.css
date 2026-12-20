@@ -982,9 +982,12 @@ a:hover { color: var(--purple-dark); }
   display: grid;
   gap: 1rem;
 }
-.logo-grid-assoc { grid-template-columns: repeat(2, 1fr); }
+.logo-grid-assoc {
+  grid-template-columns: min(100%, 22rem);
+  justify-content: center;
+}
 .logo-grid-featured { grid-template-columns: repeat(2, 1fr); margin-bottom: 1rem; }
-.logo-grid-support { grid-template-columns: repeat(5, 1fr); }
+.logo-grid-support { grid-template-columns: repeat(3, 1fr); }
 .logo-card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -1164,10 +1167,15 @@ a:hover { color: var(--purple-dark); }
   .attend-grid,
   .contact-grid,
   .form-grid,
-  .logo-grid-assoc,
-  .logo-grid-featured,
-  .logo-grid-support {
+  .logo-grid-featured {
     grid-template-columns: 1fr;
+  }
+  .logo-grid-assoc {
+    grid-template-columns: min(100%, 22rem);
+    justify-content: center;
+  }
+  .logo-grid-support {
+    grid-template-columns: 1fr 1fr;
   }
   .form-card { padding: 1.25rem 1.1rem 1.2rem; }
 }
