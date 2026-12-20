@@ -764,8 +764,9 @@ a:hover { color: var(--purple-dark); }
 }
 .section-register .eyebrow { color: var(--accent); }
 .section-register .section-title { color: var(--white); }
-.section-register .register-layout > div > .lead,
-.section-register .register-layout > div > p { color: rgba(255, 255, 255, 0.9); }
+.section-register .register-layout > div:first-child > .lead,
+.section-register .register-layout > div:first-child > p { color: rgba(255, 255, 255, 0.9); }
+.section-register .form-card .privacy { color: var(--muted); }
 .register-layout {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
