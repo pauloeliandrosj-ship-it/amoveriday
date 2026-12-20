@@ -868,14 +868,15 @@ a:hover { color: var(--purple-dark); }
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 .contact-card {
   background: var(--white);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 1.3rem 1.25rem;
+  padding: 1.3rem 1.25rem 1.35rem;
   box-shadow: var(--shadow);
 }
 .contact-card .icon {
@@ -890,13 +891,34 @@ a:hover { color: var(--purple-dark); }
 }
 .contact-card .icon svg { width: 1.2rem; height: 1.2rem; }
 .contact-card h3 {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.35rem;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.contact-card p { margin: 0; font-weight: 700; }
+.contact-card .contact-name {
+  margin: 0 0 0.95rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.contact-card dl {
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.contact-card dt {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-card dd {
+  margin: 0.12rem 0 0;
+  font-weight: 700;
+}
 .contact-card a { color: var(--ink); text-decoration: none; }
 .contact-card a:hover { color: var(--purple); text-decoration: underline; }
 
@@ -946,7 +968,8 @@ a:hover { color: var(--purple-dark); }
   .card-grid,
   .speaker-grid,
   .stats-grid,
-  .attend-grid {
+  .attend-grid,
+  .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -984,6 +1007,7 @@ a:hover { color: var(--purple-dark); }
   .speaker-grid,
   .stats-grid,
   .attend-grid,
+  .contact-grid,
   .form-grid {
     grid-template-columns: 1fr;
   }
