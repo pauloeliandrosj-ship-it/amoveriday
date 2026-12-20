@@ -12,11 +12,11 @@ Then visit `http://localhost:4173/`.
 
 ## Event (confirmed in the source documents)
 
-- **Amoveri Day 2027** — 19 January 2027, New Delhi, India  
-  Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities  
-  Theme: Brazil — market access, regulatory affairs and strategic opportunities.
-- **Amoveri Bharat 2027** (related official programme, the evening before) — 18 January 2027, New Delhi: official appointment and inaugural ceremony of the CEO of Amoveri Group Asia.
-- **Registration:** free of charge, with limited places. Early registration is encouraged.
+- **Programme dates:** 18–19 January 2027, New Delhi, India.
+- **18 January 2027 — Amoveri Bharat 2027:** official appointment and inaugural ceremony of the CEO of Amoveri Group Asia.
+- **19 January 2027 — Amoveri Day 2027:** Brazil — market access, regulatory affairs and strategic opportunities.  
+  Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities.
+- **Registration:** free of charge, with limited places. Early registration is encouraged. Attendees choose 18 January, 19 January, or both days.
 - Contact: Mr Lemos Carvalho, WhatsApp +55 16 99449 3113, lemos@amoveriday.com.
 
 ## Still to be announced
@@ -46,4 +46,4 @@ Publish preparation (not applied): `.do/app.yaml` is a draft App Platform spec f
 
 ## Registration form
 
-The form validates on the page and, in this prototype, shows a local success message. It does not send data anywhere. To connect it later to a Google Sheet, set `APPS_SCRIPT_URL` in `js/register.js` to the Apps Script `/exec` URL.
+The form validates on the page and, in this prototype, shows a local success message. It does not send data anywhere. The payload includes `eventDay`. To connect it later to a Google Sheet, add an **Event day** column and set `APPS_SCRIPT_URL` in `js/register.js` to the Apps Script `/exec` URL.

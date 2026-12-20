@@ -4,7 +4,9 @@ This folder holds the Google Apps Script that will append form submissions to th
 
 Do not deploy this until Paulo approves publishing. After deployment, set `APPS_SCRIPT_URL` in `js/register.js` to the web app `/exec` URL (leave it empty until then).
 
-Expected columns in row 1 (A–J): Timestamp, Full name, Email, Phone, Organisation, Job title, Country, Category, Description, Consent.
+Expected columns in row 1 (A–K): Timestamp, Full name, Email, Phone, Organisation, Job title, Country, Category, Description, Consent, Event day.
+
+When the sheet is connected, add a column K header **Event day**. Existing columns A–J stay in the same order. The form sends `eventDay` as one of: `18 January 2027 — Amoveri Bharat 2027`, `19 January 2027 — Amoveri Day 2027`, or `Both days (18 & 19 January 2027)`.
 
 The public form does not currently include a description field; the script writes an empty Description cell unless one is sent.
 

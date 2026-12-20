@@ -18,6 +18,12 @@ const MAX_ORG = 160;
 const MAX_TITLE = 120;
 const MAX_COUNTRY = 80;
 const MAX_CATEGORY = 80;
+const MAX_EVENT_DAY = 80;
+const EVENT_DAYS = [
+  "18 January 2027 — Amoveri Bharat 2027",
+  "19 January 2027 — Amoveri Day 2027",
+  "Both days (18 & 19 January 2027)",
+];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[0-9][0-9\s().-]{5,38}$/;
 
@@ -30,6 +36,7 @@ const MESSAGES = {
   title: "Please enter your job title.",
   country: "Please enter your country.",
   category: "Please select a participant category.",
+  eventDay: "Please select the event day or days.",
   consent: "Please confirm you agree to be contacted about this event.",
   network: "The form could not be sent. Please try again.",
   server: "The registration service could not be reached. Please try again.",
@@ -67,6 +74,7 @@ function validate(form) {
     title: clean(form.elements.title.value, MAX_TITLE + 1),
     country: clean(form.elements.country.value, MAX_COUNTRY + 1),
     category: clean(form.elements.category.value, MAX_CATEGORY + 1),
+    eventDay: clean(form.elements.eventDay.value, MAX_EVENT_DAY + 1),
     consent: form.elements.consent.checked,
     hp_field: clean(form.elements.hp_field.value, 200),
   };
@@ -79,11 +87,12 @@ function validate(form) {
   if (data.title.length < 2 || data.title.length > MAX_TITLE) errors.title = MESSAGES.title;
   if (data.country.length < 2 || data.country.length > MAX_COUNTRY) errors.country = MESSAGES.country;
   if (!data.category) errors.category = MESSAGES.category;
+  if (!EVENT_DAYS.includes(data.eventDay)) errors.eventDay = MESSAGES.eventDay;
   if (!data.consent) errors.consent = MESSAGES.consent;
 
   // Map org error key to field name
   const fieldMap = { org: "organisation" };
-  ["name", "email", "phone", "organisation", "title", "country", "category", "consent"].forEach((name) => {
+  ["name", "email", "phone", "organisation", "title", "country", "category", "eventDay", "consent"].forEach((name) => {
     const key = name === "organisation" ? "org" : name;
     setError(form, name, errors[key] || "");
   });
@@ -152,6 +161,7 @@ export function bindRegistrationForm(form) {
       title: result.data.title,
       country: result.data.country,
       category: result.data.category,
+      eventDay: result.data.eventDay,
       consent: true,
       userAgent: String(navigator.userAgent || "").slice(0, 400),
       referrer: String(document.referrer || "").slice(0, 500),
