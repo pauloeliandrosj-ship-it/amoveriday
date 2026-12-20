@@ -1090,7 +1090,7 @@ a:hover { color: var(--purple-dark); }
 .agenda-body p,
 .agenda-body ul {
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 0.95rem;
 }
 .agenda-body ul {
@@ -1115,8 +1115,13 @@ a:hover { color: var(--purple-dark); }
   box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 4.5px var(--purple);
 }
 .agenda-body li + li { margin-top: 0.55rem; }
-.agenda-body li strong {
+.agenda-body > ul > li {
   color: var(--purple-deeper);
+  font-weight: 700;
+}
+.agenda-body ul ul li {
+  color: var(--ink);
+  font-weight: 500;
 }
 .agenda-body ul ul {
   margin-top: 0.45rem;
