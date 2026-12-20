@@ -24,9 +24,9 @@ Then visit `http://localhost:4173/`.
 These items are shown publicly as “to be announced”, not as filler chips:
 
 - Venue name and street address in New Delhi
-- Chief Guest (role confirmed; individual name not published)
-- Representative of a Brazilian public laboratory (individual name not published)
-- Representative of the Brazilian Ministry of Health (individual name not published)
+- Chief Guest
+- Representative of a Brazilian Public Laboratory
+- Representative of the Brazilian Ministry of Health
 - Individual names of the key leadership members introduced at Amoveri Bharat 2027 on 18 January
 
 Speakers and presenters are listed on the site by institutional role only. Individual speaker names are not published.

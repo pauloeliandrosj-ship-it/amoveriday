@@ -552,42 +552,43 @@ a:hover { color: var(--purple-dark); }
 .icon-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- Speakers ---------- */
+.speaker-groups {
+  display: grid;
+  gap: 2.1rem;
+}
+.speaker-group-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
 .speaker-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
 }
 .speaker-card {
   background: var(--white);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 1.35rem 1.25rem 1.3rem;
+  padding: 1.15rem 1.25rem;
   text-align: left;
   box-shadow: var(--shadow);
+  min-height: 5.1rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
 }
-.speaker-card .mono {
-  width: 2.6rem;
-  height: 2.6rem;
-  margin: 0 0 0.7rem;
-  border-radius: 0.65rem;
-  background: var(--purple);
-  color: var(--white);
-  display: grid;
-  place-items: center;
+.speaker-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 800;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: var(--ink);
 }
-.speaker-card h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
-.speaker-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
-.speaker-card.tba {
-  border-style: dashed;
-  background: var(--purple-mist);
-}
-.speaker-card.tba h3 { color: var(--purple-mid); }
+.speaker-card-wide { grid-column: 1 / -1; }
 
 /* ---------- Attend ---------- */
 .attend-grid {
