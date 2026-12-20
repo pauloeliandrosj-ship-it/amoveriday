@@ -41,6 +41,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -59,6 +60,7 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background: var(--white);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -299,11 +301,9 @@ a:hover { color: var(--purple-dark); }
   overflow: hidden;
   background-color: var(--purple-deeper);
   background-image:
-    linear-gradient(108deg, rgba(45, 27, 78, 0.9) 0%, rgba(59, 31, 110, 0.74) 48%, rgba(45, 27, 78, 0.82) 100%),
-    url("../assets/images/photos/amoveri-wall-logo.jpg");
-  background-size: cover, cover;
-  background-position: center, 78% center;
-  background-repeat: no-repeat;
+    linear-gradient(118deg, #2d1b4e 0%, #3b1f6e 46%, #5b2d91 100%),
+    radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.16), transparent 42%),
+    radial-gradient(ellipse at 8% 88%, rgba(91, 45, 145, 0.55), transparent 48%);
   color: var(--white);
   padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
   isolation: isolate;
@@ -312,13 +312,29 @@ a:hover { color: var(--purple-dark); }
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'><path d='M60 4 L110 33 L110 71 L60 100 L10 71 L10 33 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.25'/></svg>"),
-    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.12), transparent 46%),
-    radial-gradient(ellipse at 10% 90%, rgba(42, 39, 72, 0.28), transparent 55%);
-  background-size: 120px 104px, auto, auto;
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'><path d='M60 4 L110 33 L110 71 L60 100 L10 71 L10 33 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.25'/></svg>");
+  background-size: 120px 104px;
   pointer-events: none;
+}
+.hero-ambient {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 18% 76%, rgba(255, 255, 255, 0.08), transparent 32%);
+  animation: hero-ambient-drift 18s ease-in-out infinite alternate;
+}
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+@keyframes hero-ambient-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-2.4%, 1.8%) scale(1.06); }
 }
 .hero-logo {
   height: 3.25rem;
@@ -392,6 +408,7 @@ a:hover { color: var(--purple-dark); }
   opacity: 0.16;
   pointer-events: none;
   user-select: none;
+  z-index: 2;
 }
 @media (max-width: 800px) {
   .hero-deco { display: none; }
@@ -753,14 +770,13 @@ a:hover { color: var(--purple-dark); }
 
 /* ---------- Register ---------- */
 .section-register {
+  position: relative;
+  overflow: hidden;
   color: var(--white);
   background-color: var(--purple-deeper);
   background-image:
-    linear-gradient(115deg, rgba(45, 27, 78, 0.92) 0%, rgba(59, 31, 110, 0.8) 52%, rgba(45, 27, 78, 0.88) 100%),
-    url("../assets/images/photos/amoveri-meeting-table.jpg");
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat;
+    linear-gradient(125deg, #2d1b4e 0%, #3b1f6e 52%, #4a2a7a 100%),
+    radial-gradient(ellipse at 88% 12%, rgba(255, 255, 255, 0.12), transparent 40%);
 }
 .section-register .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .section-register .section-title { color: var(--white); }
@@ -1094,6 +1110,8 @@ a:hover { color: var(--purple-dark); }
   padding-top: 1.25rem;
 }
 .footer-bottom p { margin: 0; }
+.footer-bottom a.plain { color: inherit; text-decoration: none; font-weight: 700; }
+.footer-bottom a.plain:hover { color: var(--white); text-decoration: underline; }
 .prototype-note { color: rgba(255, 255, 255, 0.55); font-size: 0.82rem; }
 
 /* ---------- Responsive ---------- */
@@ -1425,5 +1443,9 @@ a:hover { color: var(--purple-dark); }
   .form-card:hover,
   .obj-main:hover {
     transform: none;
+  }
+  .hero-ambient {
+    animation: none !important;
+    transform: none !important;
   }
 }

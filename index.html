@@ -18,7 +18,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet" />
-    <link rel="preload" href="assets/images/photos/amoveri-wall-logo.jpg" as="image" type="image/jpeg" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
@@ -45,7 +44,8 @@
     </header>
 
     <main>
-      <section class="hero" id="home" data-parallax>
+      <section class="hero" id="home">
+        <div class="hero-ambient" aria-hidden="true"></div>
         <img class="hero-deco" src="assets/logos/amoveri-day-mark.svg" alt="" />
         <div class="wrap">
           <img class="hero-logo" src="assets/logos/amoveri-day-logo-dark.svg" alt="Amoveri Day" width="320" height="118" />
@@ -461,7 +461,7 @@
         </div>
       </section>
 
-      <section class="section section-register" id="register" aria-labelledby="register-title" data-parallax>
+      <section class="section section-register" id="register" aria-labelledby="register-title">
         <div class="wrap register-layout">
           <div>
             <p class="eyebrow">Join us</p>
@@ -607,7 +607,7 @@
             <article class="contact-card">
               <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
               <h3>Email</h3>
-              <p class="contact-name"><a class="plain" href="mailto:paulo.eliandro@amoverifarma.com">paulo.eliandro@<wbr />amoverifarma.com</a></p>
+              <p class="contact-name"><a class="plain" href="mailto:info@amoveriday.com">info@<wbr />amoveriday.com</a></p>
             </article>
             <article class="contact-card">
               <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div>
@@ -637,6 +637,7 @@
         </div>
         <div class="footer-bottom">
           <p>© 2027 Amoveri Farma. 18–19 January 2027, New Delhi, India. <a class="plain" href="https://amoveriday.com/" style="color:inherit">amoveriday.com</a></p>
+          <p>Contact: <a class="plain" href="mailto:info@amoveriday.com">info@amoveriday.com</a></p>
           <p class="prototype-note">Prototype for review — not yet published.</p>
         </div>
       </div>
