@@ -160,6 +160,12 @@ export function bindRegistrationForm(form) {
   const success = document.getElementById("success");
   const button = document.getElementById("submit-button");
 
+  form.querySelectorAll('input[name="category"]').forEach((box) => {
+    box.addEventListener("change", () => {
+      if (selectedCategories(form).length) setError(form, "category", "");
+    });
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     setFormError(formError, "");
