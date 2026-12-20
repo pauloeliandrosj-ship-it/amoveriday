@@ -16,7 +16,7 @@ Then visit `http://localhost:4173/`.
   Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities  
   Theme: Brazil — market access, regulatory affairs and strategic opportunities.
 - **Amoveri Bharat 2027** (related official programme, the evening before) — 18 January 2027, New Delhi: official appointment and inaugural ceremony of the CEO of Amoveri Group Asia.
-- **Registration:** free of charge, with no limit on the number of places.
+- **Registration:** free of charge, with limited places. Early registration is encouraged.
 - Contact: Mr Lemos Carvalho, WhatsApp +55 16 99449 3113, lemos@amoveriday.com.
 
 ## Still to be announced
