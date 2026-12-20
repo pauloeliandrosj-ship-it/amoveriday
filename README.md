@@ -47,4 +47,4 @@ Publish preparation (not applied): `.do/app.yaml` is a draft App Platform spec f
 
 ## Registration form
 
-The form validates on the page and, in this prototype, shows a local success message. It does not send data anywhere. Registration is only for Amoveri Day 2027 on 19 January. To connect it later to a Google Sheet, set `APPS_SCRIPT_URL` in `js/register.js` to the Apps Script `/exec` URL.
+The form validates on the page and, in this prototype, shows a local success message. It does not send data anywhere. Registration is only for Amoveri Day 2027 on 19 January. Participant category is a multi-select, and at least one category is required. To connect it later to a Google Sheet, set `APPS_SCRIPT_URL` in `js/register.js` to the Apps Script `/exec` URL.

@@ -6,7 +6,7 @@ Do not deploy this until Paulo approves publishing. After deployment, set `APPS_
 
 Expected columns in row 1 (A–J): Timestamp, Full name, Email, Phone, Organisation, Job title, Country, Category, Description, Consent.
 
-Public registration is only for Amoveri Day 2027 on 19 January. The form does not collect an event-day choice.
+Public registration is only for Amoveri Day 2027 on 19 January. The form does not collect an event-day choice. Category may contain more than one selected value, separated by `; `.
 
 The public form does not currently include a description field; the script writes an empty Description cell unless one is sent.
 

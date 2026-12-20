@@ -506,22 +506,22 @@
                   <input id="country" name="country" type="text" autocomplete="country-name" required maxlength="80" aria-describedby="country-error" />
                   <p class="field-error" id="country-error"></p>
                 </div>
-                <div class="field field-full">
-                  <label for="category">Participant category <span class="req" aria-hidden="true">*</span></label>
-                  <select id="category" name="category" required aria-describedby="category-error">
-                    <option value="" selected>Select a category</option>
-                    <option value="API & Bulk Drug Manufacturer">API & Bulk Drug Manufacturer</option>
-                    <option value="Finished Dosage Form (FDF) Manufacturer">Finished Dosage Form (FDF) Manufacturer</option>
-                    <option value="Medical Device Manufacturer">Medical Device Manufacturer</option>
-                    <option value="Cosmetics & Personal Care Manufacturer">Cosmetics & Personal Care Manufacturer</option>
-                    <option value="Nutraceutical Manufacturer">Nutraceutical Manufacturer</option>
-                    <option value="Pharmaceutical Exporter">Pharmaceutical Exporter</option>
-                    <option value="Regulatory Affairs Professional">Regulatory Affairs Professional</option>
-                    <option value="Business Development & International Market Expansion Leader">Business Development & International Market Expansion Leader</option>
-                    <option value="Other">Other</option>
-                  </select>
+                <fieldset class="field field-full category-field" aria-describedby="category-help category-error">
+                  <legend>Participant category <span class="req" aria-hidden="true">*</span></legend>
+                  <p class="field-help" id="category-help">Select one or more</p>
+                  <div class="category-grid">
+                    <label class="category-pill"><input type="checkbox" name="category" value="API &amp; Bulk Drug Manufacturer" /> <span>API &amp; Bulk Drug Manufacturer</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Finished Dosage Form (FDF) Manufacturer" /> <span>Finished Dosage Form (FDF) Manufacturer</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Medical Device Manufacturer" /> <span>Medical Device Manufacturer</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Cosmetics &amp; Personal Care Manufacturer" /> <span>Cosmetics &amp; Personal Care Manufacturer</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Nutraceutical Manufacturer" /> <span>Nutraceutical Manufacturer</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Pharmaceutical Exporter" /> <span>Pharmaceutical Exporter</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Regulatory Affairs Professional" /> <span>Regulatory Affairs Professional</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Business Development &amp; International Market Expansion Leader" /> <span>Business Development &amp; International Market Expansion Leader</span></label>
+                    <label class="category-pill"><input type="checkbox" name="category" value="Other" /> <span>Other</span></label>
+                  </div>
                   <p class="field-error" id="category-error"></p>
-                </div>
+                </fieldset>
                 <div class="field field-full">
                   <div class="consent">
                     <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error" />

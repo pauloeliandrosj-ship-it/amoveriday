@@ -17,7 +17,18 @@ const MAX_PHONE = 40;
 const MAX_ORG = 160;
 const MAX_TITLE = 120;
 const MAX_COUNTRY = 80;
-const MAX_CATEGORY = 80;
+const MAX_CATEGORY = 500;
+const CATEGORIES = [
+  "API & Bulk Drug Manufacturer",
+  "Finished Dosage Form (FDF) Manufacturer",
+  "Medical Device Manufacturer",
+  "Cosmetics & Personal Care Manufacturer",
+  "Nutraceutical Manufacturer",
+  "Pharmaceutical Exporter",
+  "Regulatory Affairs Professional",
+  "Business Development & International Market Expansion Leader",
+  "Other",
+];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[0-9][0-9\s().-]{5,38}$/;
 
@@ -29,7 +40,7 @@ const MESSAGES = {
   org: "Please enter your organisation (at least 2 characters).",
   title: "Please enter your job title.",
   country: "Please enter your country.",
-  category: "Please select a participant category.",
+  category: "Please select at least one participant category.",
   consent: "Please confirm you agree to be contacted about this event.",
   network: "The form could not be sent. Please try again.",
   server: "The registration service could not be reached. Please try again.",
@@ -43,7 +54,15 @@ function clean(value, max) {
 }
 
 function fieldEl(form, name) {
-  return form.elements.namedItem(name);
+  const input = form.elements.namedItem(name);
+  if (input && typeof input.length === "number" && !input.tagName) return input[0] || null;
+  return input;
+}
+
+function selectedCategories(form) {
+  return Array.from(form.querySelectorAll('input[name="category"]:checked'))
+    .map((input) => clean(input.value, 120))
+    .filter((value) => CATEGORIES.includes(value));
 }
 
 function setError(form, name, message) {
@@ -51,7 +70,12 @@ function setError(form, name, message) {
   const wrap = input && input.closest ? input.closest(".field") : null;
   const err = wrap && wrap.querySelector(".field-error");
   if (wrap) wrap.classList.toggle("is-invalid", Boolean(message));
-  if (input) {
+  if (name === "category") {
+    form.querySelectorAll('input[name="category"]').forEach((box) => {
+      if (message) box.setAttribute("aria-invalid", "true");
+      else box.removeAttribute("aria-invalid");
+    });
+  } else if (input) {
     if (message) input.setAttribute("aria-invalid", "true");
     else input.removeAttribute("aria-invalid");
   }
@@ -66,7 +90,7 @@ function validate(form) {
     organisation: clean(form.elements.organisation.value, MAX_ORG + 1),
     title: clean(form.elements.title.value, MAX_TITLE + 1),
     country: clean(form.elements.country.value, MAX_COUNTRY + 1),
-    category: clean(form.elements.category.value, MAX_CATEGORY + 1),
+    categories: selectedCategories(form),
     consent: form.elements.consent.checked,
     hp_field: clean(form.elements.hp_field.value, 200),
   };
@@ -78,7 +102,8 @@ function validate(form) {
   if (data.organisation.length < 2 || data.organisation.length > MAX_ORG) errors.org = MESSAGES.org;
   if (data.title.length < 2 || data.title.length > MAX_TITLE) errors.title = MESSAGES.title;
   if (data.country.length < 2 || data.country.length > MAX_COUNTRY) errors.country = MESSAGES.country;
-  if (!data.category) errors.category = MESSAGES.category;
+  data.category = data.categories.join("; ");
+  if (!data.categories.length || data.category.length > MAX_CATEGORY) errors.category = MESSAGES.category;
   if (!data.consent) errors.consent = MESSAGES.consent;
 
   // Map org error key to field name
@@ -116,7 +141,14 @@ async function submitToAppsScript(payload) {
   return json;
 }
 
-function showSuccess(form, success) {
+function showSuccess(form, success, categories) {
+  const note = success.querySelector("p");
+  if (note && categories && categories.length) {
+    note.textContent =
+      "Your registration for Amoveri Day 2027 (19 January) has been recorded on this page for the prototype. Categories: " +
+      categories.join("; ") +
+      ". When the form is connected to a spreadsheet, this message will confirm that your details have been received.";
+  }
   form.hidden = true;
   success.hidden = false;
   success.focus();
@@ -140,7 +172,7 @@ export function bindRegistrationForm(form) {
 
     // Honeypot filled: pretend success, do not send.
     if (result.data.hp_field) {
-      showSuccess(form, success);
+      showSuccess(form, success, result.data.categories);
       return;
     }
 
@@ -152,6 +184,7 @@ export function bindRegistrationForm(form) {
       title: result.data.title,
       country: result.data.country,
       category: result.data.category,
+      categories: result.data.categories,
       consent: true,
       userAgent: String(navigator.userAgent || "").slice(0, 400),
       referrer: String(document.referrer || "").slice(0, 500),
@@ -159,7 +192,7 @@ export function bindRegistrationForm(form) {
 
     if (!APPS_SCRIPT_URL) {
       // Prototype mode: local success only. No network request.
-      showSuccess(form, success);
+      showSuccess(form, success, result.data.categories);
       return;
     }
 
@@ -169,7 +202,7 @@ export function bindRegistrationForm(form) {
     }
     try {
       await submitToAppsScript(payload);
-      showSuccess(form, success);
+      showSuccess(form, success, result.data.categories);
     } catch (err) {
       setFormError(formError, MESSAGES.server);
     } finally {
