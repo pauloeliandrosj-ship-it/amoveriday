@@ -15,7 +15,7 @@ Then visit `http://localhost:4173/`.
 - **Amoveri Day 2027** — 19 January 2027, New Delhi, India  
   Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities  
   Theme: Brazil — market access, regulatory affairs and strategic opportunities.
-- **Amoveri Bharat 2027** (related official programme, the evening before) — 18 January 2027, New Delhi: official appointment and inaugural ceremony of the CEO of Amoveri Group Asia. Closing remarks: Namit Joshi, CEO of Amoveri Group Asia.
+- **Amoveri Bharat 2027** (related official programme, the evening before) — 18 January 2027, New Delhi: official appointment and inaugural ceremony of the CEO of Amoveri Group Asia.
 - **Registration:** free of charge, with no limit on the number of places.
 - Contact: Mr Lemos Carvalho, WhatsApp +55 16 99449 3113, lemos@amoveriday.com.
 
@@ -27,7 +27,7 @@ These items are shown publicly as “to be announced”, not as filler chips:
 - Chief Guest (name and title)
 - Representative of a Brazilian public laboratory (name and title)
 - Representative of the Brazilian Ministry of Health (name and title)
-- Individual names of the Amoveri Asia team presented on 18 January
+- Individual names of the key leadership members introduced at Amoveri Bharat 2027 on 18 January
 
 The registration Privacy Notice is on `privacy.html` (linked from the form consent text and the footer). `noindex` remains in place until launch.
 
