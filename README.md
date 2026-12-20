@@ -18,7 +18,7 @@ Then visit `http://localhost:4173/`.
   Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities.
 - **Registration:** free of charge, with limited places. Early registration is encouraged. Attendees choose 18 January, 19 January, or both days.
 - Contact: Mr Lemos Carvalho, WhatsApp +55 16 99449 3113, lemos@amoveriday.com.
-- Contact: Dr. Paulo Eliandro, WhatsApp +55 16 99449 3113, paulo.eliandro@amoverifarma.com, São Paulo, Brazil.
+- Contact: Dr. Paulo Eliandro, WhatsApp +55 16 99449 3113, paulo.eliandro@amoverifarma.com.
 
 ## Still to be announced
 
