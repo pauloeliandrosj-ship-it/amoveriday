@@ -1,10 +1,4 @@
 Images used on the Amoveri Day prototype. All files are stored locally.
 
-photos/amoveri-wall-logo.jpg
-Amoveri Group wall photograph supplied for the site. Used once, as the hero background.
-
-photos/amoveri-meeting-table.jpg
-Amoveri meeting photograph supplied for the site. Used once, as the registration background.
-
 logos/
 Partner and institution logos supplied for the In Association with, Supported by, and Speakers sections.

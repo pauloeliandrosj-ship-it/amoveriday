@@ -17,7 +17,7 @@ Then visit `http://localhost:4173/`.
 - **19 January 2027 — Amoveri Day 2027:** Brazil — market access, regulatory affairs and strategic opportunities.  
   Tagline: Connecting India & Brazil, Transforming Regulatory Pathways, Unlocking Healthcare Opportunities.
 - **Registration:** free of charge, with limited places. Early registration is encouraged. Public registration is only for Amoveri Day 2027 on 19 January. The 18 January Amoveri Bharat 2027 programme remains on the site.
-- Contact: Dr. Paulo Eliandro, WhatsApp +55 16 99449 3113, paulo.eliandro@amoverifarma.com. Venue: New Delhi, India — to be announced.
+- Contact: Dr. Paulo Eliandro, WhatsApp +55 16 99449 3113, info@amoveriday.com. Venue: New Delhi, India — to be announced.
 
 ## Still to be announced
 
