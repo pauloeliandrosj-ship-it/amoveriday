@@ -1,15 +1,12 @@
 /**
- * Isolated registration submit handler for the Amoveri Day prototype.
+ * Isolated registration submit handler for Amoveri Day 2027.
  *
- * When APPS_SCRIPT_URL is later set to a Google Apps Script web app /exec URL,
- * this posts JSON as text/plain (a "simple" request, no CORS preflight),
- * matching the BrazilAPIDesk workshop pattern.
- *
- * While the URL is empty, the prototype only validates the form and shows a
- * local success message. It does not call any external service, and it does
- * not create a Google Sheet or Apps Script deployment.
+ * APPS_SCRIPT_URL is the live Google Apps Script web app /exec URL.
+ * Valid submissions post JSON as text/plain (a "simple" request, no CORS
+ * preflight), matching the BrazilAPIDesk workshop pattern. The Apps Script
+ * writes each registration to the connected spreadsheet and returns JSON.
  */
-export const APPS_SCRIPT_URL = "";
+export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwKBpaLVvxaAFShqy18IenJITJnO0AnwsOeSc1rgJRqyO7jubTcNDfHKkVrSiaquE/exec";
 
 const MAX_NAME = 120;
 const MAX_EMAIL = 254;
@@ -145,9 +142,9 @@ function showSuccess(form, success, categories) {
   const note = success.querySelector("p");
   if (note && categories && categories.length) {
     note.textContent =
-      "Your registration for Amoveri Day 2027 (19 January) has been recorded on this page for the prototype. Categories: " +
+      "Your registration for Amoveri Day 2027 (19 January) has been received. Categories: " +
       categories.join("; ") +
-      ". When the form is connected to a spreadsheet, this message will confirm that your details have been received.";
+      ". Our team will contact you with venue and programme updates.";
   }
   form.hidden = true;
   success.hidden = false;
@@ -197,7 +194,7 @@ export function bindRegistrationForm(form) {
     };
 
     if (!APPS_SCRIPT_URL) {
-      // Prototype mode: local success only. No network request.
+      // No Apps Script URL configured: local success only. No network request.
       showSuccess(form, success, result.data.categories);
       return;
     }
