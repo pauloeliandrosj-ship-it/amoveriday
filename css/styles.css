@@ -1195,20 +1195,15 @@ a:hover { color: var(--purple-dark); }
 .agenda-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   margin: 0 0 0.7rem;
   padding: 0.38rem 0.85rem;
   border-radius: 999px;
   background: var(--purple);
   color: var(--white);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.agenda-label strong {
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .agenda-block h3 {
   margin: 0 0 0.35rem;
