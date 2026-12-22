@@ -24,6 +24,7 @@ const CATEGORIES = [
   "Pharmaceutical Exporter",
   "Regulatory Affairs Professional",
   "Business Development & International Market Expansion Leader",
+  "Solvents & Excipients",
   "Other",
 ];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -142,7 +143,7 @@ function showSuccess(form, success, categories) {
   const note = success.querySelector("p");
   if (note && categories && categories.length) {
     note.textContent =
-      "Your registration for Amoveri Day 2027 (19 January) has been received. Categories: " +
+      "Your registration for Amoveri Day 2027 (19th January) has been received. Categories: " +
       categories.join("; ") +
       ". Our team will contact you with venue and programme updates.";
   }
@@ -211,7 +212,7 @@ export function bindRegistrationForm(form) {
     } finally {
       if (button && !form.hidden) {
         button.disabled = false;
-        button.textContent = "Register for 19 January";
+        button.textContent = "Register";
       }
     }
   });
