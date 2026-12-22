@@ -1195,7 +1195,7 @@ a:hover { color: var(--purple-dark); }
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin: 0 0 1.75rem;
+  margin: 0.5rem 0 1.75rem;
 }
 .programme-days a {
   display: inline-flex;
