@@ -995,7 +995,7 @@ a:hover { color: var(--purple-dark); }
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 .contact-card {
@@ -1031,9 +1031,6 @@ a:hover { color: var(--purple-dark); }
   font-weight: 800;
   color: var(--ink);
   overflow-wrap: break-word;
-}
-.contact-card .contact-name + .contact-name {
-  margin-top: 0.35rem;
 }
 .contact-card .contact-venue {
   margin: 0.35rem 0 0;
