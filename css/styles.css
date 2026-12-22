@@ -1191,30 +1191,6 @@ a:hover { color: var(--purple-dark); }
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.85);
 }
-.programme-days {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: 0.5rem 0 1.75rem;
-}
-.programme-days a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.55rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--purple-deeper);
-  font-weight: 800;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-.programme-days a:hover,
-.programme-days a:focus-visible {
-  color: var(--purple-deeper);
-  border-color: var(--purple);
-  background: var(--purple-soft);
-}
 .agenda-block + .agenda-block { margin-top: 2.75rem; }
 .agenda-label {
   margin: 0 0 0.35rem;
@@ -1340,7 +1316,6 @@ a:hover { color: var(--purple-dark); }
   .facts-grid { grid-template-columns: 1fr; }
   .agenda-body { padding: 1.05rem 1rem 1.1rem; }
   .agenda-time { font-size: 0.98rem; padding: 0.68rem 0.8rem; }
-  .programme-days a { width: 100%; justify-content: center; }
 }
 
 .attend-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
