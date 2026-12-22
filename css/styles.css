@@ -1032,6 +1032,9 @@ a:hover { color: var(--purple-dark); }
   color: var(--ink);
   overflow-wrap: break-word;
 }
+.contact-card .contact-name + .contact-name {
+  margin-top: 0.35rem;
+}
 .contact-card .contact-venue {
   margin: 0.35rem 0 0;
   color: var(--muted);
