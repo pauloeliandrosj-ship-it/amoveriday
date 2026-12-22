@@ -24,6 +24,7 @@ const CATEGORIES = [
   "Pharmaceutical Exporter",
   "Regulatory Affairs Professional",
   "Business Development & International Market Expansion Leader",
+  "Solvents & Excipients",
   "Other",
 ];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -211,7 +212,7 @@ export function bindRegistrationForm(form) {
     } finally {
       if (button && !form.hidden) {
         button.disabled = false;
-        button.textContent = "Register for 19th January";
+        button.textContent = "Register";
       }
     }
   });
